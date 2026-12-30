@@ -11,6 +11,22 @@ function Muro(){
   const [publishing, setPublising] = useState(false);
   const [error, setError] = useState(null);
 
+  const handleEditPost = (clientKey, updatedPost) => {
+    setPost((currentPosts) =>
+      currentPosts.map((currentPost) =>
+        currentPost.clientKey === clientKey
+          ? { ...currentPost, ...updatedPost }
+          : currentPost
+      )
+    )
+  }
+
+  const handleDeletePost = (clientKey) => {
+    setPost((currentPosts) =>
+      currentPosts.filter((currentPost) => currentPost.clientKey !== clientKey)
+    )
+  }
+
   const handleSubmit = async (e) => {
 
     e.preventDefault()
@@ -122,6 +138,8 @@ className='bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font
     <Publicacion
     post={p}
     key={p.clientKey}
+    onEdit={handleEditPost}
+    onDelete={handleDeletePost}
     />
 ))
 
