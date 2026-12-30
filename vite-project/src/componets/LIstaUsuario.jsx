@@ -1,6 +1,6 @@
 import {useState,useEffect} from 'react'
 function ListaUsuarios(){
-const[user, setUsers] = useState([]);
+const[users, setUsers] = useState([]);
 const[loading, setLoading] = useState(true);
 const [error,setError] = useState(null)
 

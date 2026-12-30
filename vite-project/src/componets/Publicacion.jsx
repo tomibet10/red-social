@@ -1,13 +1,13 @@
-import React from 'react'
 import { useState } from 'react'
 
-function Publicacion() {
-    const [likes,setlikes] = useState(50)
+function Publicacion({ post }) {
+    const [likes, setLikes] = useState(50)
   return (
      <article className='bg-white rounded-xl shadow-sm border border-gray-200 p-5'>
 
         {/* Encabezado */}
-        <div className='flex items-center gap-3 mb-4'>
+        <div className='mb-4'>
+          <div className='flex items-center gap-3 mb-4'>
 
             <div className='w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font bold'>
                RC
@@ -20,15 +20,16 @@ function Publicacion() {
 
                 <small className='text-sm text-gray-400'> Hace 2 horas</small>
             </div>
+          </div>
 
             {/* Contenido */}
 
             <div className='mb-5'>
 
-                <h3 className='text-gray-600 text-lg font-bold mb-2'>Seguimos aprendiendo React!!</h3>
+                <h3 className='text-gray-600 text-lg font-bold mb-2'>{post.title}</h3>
 
-                <p className='text-gray-600 text-sm leading realxed'>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi maxime harum omnis architecto quas doloribus esse dolores
+                <p className='text-gray-600 text-sm leading-relaxed'>
+                    {post.body}
                 </p>
 
             </div>
@@ -40,8 +41,10 @@ function Publicacion() {
                     {likes} Me gusta
                 </span>
 
-                <button className='bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium'>
+                <button
+                    className='bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium'
                     onClick={() => setLikes(likes + 1)}
+                >
                     💖 Me gusta
                 </button>
 
